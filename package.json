@@ -1,9 +1,18 @@
 {
-  "name": "chipgpt",
+  "name": "@iflow-mcp/chipgpt-full-stack-saas-mcp",
   "version": "1.0.0",
-  "private": true,
-  "description": "",
-  "main": "src/index.ts",
+  "description": "Full Stack SaaS MCP Server with OAuth 2.1 authentication",
+  "main": "dist-mcp-server/mcp-server.js",
+  "bin": {
+    "iflow-mcp-chipgpt-full-stack-saas-mcp": "dist-mcp-server/mcp-server.js"
+  },
+  "files": [
+    "dist-mcp-server",
+    "mcp-server.ts",
+    "sst-env.d.ts",
+    "tsconfig.mcp-server.json",
+    "src/server"
+  ],
   "engines": {
     "node": ">=22"
   },
@@ -25,7 +34,8 @@
     "migrate": "sequelize-cli db:migrate",
     "migrate:status": "sequelize-cli db:migrate:status",
     "migrate:undo": "sequelize-cli db:migrate:undo",
-    "migration:create": "sequelize-cli migration:generate --name initial --models-path src/server/models"
+    "migration:create": "sequelize-cli migration:generate --name initial --models-path src/server/models",
+    "prepare": "npm run build:mcp"
   },
   "author": "",
   "license": "ISC",
